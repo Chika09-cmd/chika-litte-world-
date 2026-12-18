@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chika Federika — Personal Branding Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Quicksand, & Caveat (untuk aksen tulisan tangan scrapbook) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f4f7f2',
+                            100: '#e6ede2',
+                            200: '#d5dfce', // Outer frame color matching reference
+                            300: '#b8cbb0',
+                            400: '#96b18b',
+                            500: '#749468',
+                        },
+                        cream: {
+                            50: '#fdfcf9',
+                            100: '#f7f4ec', // Card/tab cream
+                            200: '#efe9dc', // Warm beige
+                            300: '#e4dac5',
+                        },
+                        blush: {
+                            50: '#fdf5f6',
+                            100: '#f9e6e9',
+                            200: '#f2cfd5', // Soft pink accent
+                            300: '#e8b3bd',
+                        },
+                        ink: {
+                            dark: '#3d372e',
+                            muted: '#6e665a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Quicksand"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #d5dfce; /* Soft sage outer border like reference */
+            background-image: radial-gradient(#b8cbb0 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            color: #3d372e;
+        }
+        /* Paper texture effect for editorial feel */
+        .paper-card {
+            background-color: #f7f4ec;
+            background-image: radial-gradient(#dfd7c5 0.65px, transparent 0.65px);
+            background-size: 16px 16px;
+        }
+        /* Cute dotted sticker border */
+        .cute-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .cute-card:hover {
+            transform: translateY(-6px) rotate(-1deg);
+            box-shadow: 0 14px 28px -8px rgba(150, 177, 139, 0.35);
+        }
+        /* Polaroid / Cutout Sticker Shadow */
+        .sticker-shadow {
+            box-shadow: 0 10px 25px -5px rgba(61, 55, 46, 0.18), 0 4px 10px -2px rgba(61, 55, 46, 0.1);
+        }
+        .washi-tape {
+            background: rgba(242, 207, 213, 0.72);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .washi-tape-sage {
+            background: rgba(184, 203, 176, 0.78);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        /* =========================================
+           ANIMASI KUPU-KUPU & BUNGA MELAYANG
+        ========================================== */
+        @keyframes flutter {
+            0%, 100% { transform: scaleX(1) rotate(0deg); }
+            50% { transform: scaleX(0.45) rotate(4deg); }
+        }
+        @keyframes drift-diagonal {
+            0% { transform: translate(0, 0) rotate(-6deg); opacity: 0.85; }
+            25% { transform: translate(28px, -18px) rotate(6deg); opacity: 1; }
+            50% { transform: translate(55px, 6px) rotate(-4deg); opacity: 0.9; }
+            75% { transform: translate(22px, 22px) rotate(8deg); opacity: 1; }
+            100% { transform: translate(0, 0) rotate(-6deg); opacity: 0.85; }
+        }
+        @keyframes drift-slow-reverse {
+            0% { transform: translate(0, 0) rotate(8deg); opacity: 0.8; }
+            33% { transform: translate(-24px, 16px) rotate(-5deg); opacity: 1; }
+            66% { transform: translate(-42px, -12px) rotate(6deg); opacity: 0.85; }
+            100% { transform: translate(0, 0) rotate(8deg); opacity: 0.8; }
+        }
+        @keyframes petal-fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            12% { opacity: 0.75; }
+            50% { transform: translateY(48vh) translateX(35px) rotate(180deg); opacity: 0.7; }
+            88% { opacity: 0.65; }
+            100% { transform: translateY(108vh) translateX(-20px) rotate(360deg); opacity: 0; }
+        }
+        @keyframes gentle-sway {
+            0%, 100% { transform: rotate(-6deg) translateY(0px); }
+            50% { transform: rotate(6deg) translateY(-6px); }
+        }
+        .animate-butterfly-1 {
+            animation: drift-diagonal 11s ease-in-out infinite;
+        }
+        .animate-butterfly-2 {
+            animation: drift-slow-reverse 14s ease-in-out infinite;
+        }
+        .wing-flap {
+            transform-origin: center;
+            animation: flutter 0.38s ease-in-out infinite;
+        }
+        .animate-petal {
+            position: fixed;
+            top: -5%;
+            pointer-events: none;
+            z-index: 30;
+            animation: petal-fall linear infinite;
+        }
+        .animate-flower-sway {
+            animation: gentle-sway 4.5s ease-in-out infinite;
+        }
+
+        /* Animasi kupu-kupu & bunga muncul saat diklik */
+        @keyframes click-burst-float {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            40% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+        .click-botanical {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: click-burst-float 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="antialiased py-4 sm:py-8 px-2 sm:px-6 lg:px-10 relative overflow-x-hidden">
+
+    <!-- HIASAN KELOPAK BUNGA & KUPU-KUPU MELAYANG (Tidak menghalangi klik) -->
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-30 overflow-hidden">
+        <!-- Kelopak bunga pastel jatuh perlahan -->
+        <span class="animate-petal text-blush-200 text-lg" style="left: 8%; animation-duration: 13s; animation-delay: 0s;">🌸</span>
+        <span class="animate-petal text-blush-300 text-sm" style="left: 26%; animation-duration: 17s; animation-delay: 3s;">✿</span>
+        <span class="animate-petal text-sage-400 text-base" style="left: 52%; animation-duration: 15s; animation-delay: 6s;">🍃</span>
+        <span class="animate-petal text-blush-200 text-base" style="left: 74%; animation-duration: 14s; animation-delay: 1.5s;">🌸</span>
+        <span class="animate-petal text-blush-300 text-xs" style="left: 88%; animation-duration: 18s; animation-delay: 4.5s;">✿</span>
+        <span class="animate-petal text-sage-300 text-sm" style="left: 40%; animation-duration: 19s; animation-delay: 9s;">🌼</span>
+
+        <!-- Kupu-Kupu Pastel 1 (Kiri Atas) -->
+        <div class="absolute top-28 left-[5%] sm:left-[7%] animate-butterfly-1">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11 wing-flap drop-shadow-sm" viewBox="0 0 64 64" fill="none">
+                <path d="M32 30 C18 8, 2 14, 6 30 C8 38, 20 40, 32 34 Z" fill="#f9e6e9" stroke="#e8b3bd" stroke-width="1.8"/>
+                <path d="M32 34 C16 40, 10 54, 20 56 C27 57, 31 46, 32 36 Z" fill="#f2cfd5" stroke="#e8b3bd" stroke-width="1.5"/>
+                <path d="M32 30 C46 8, 62 14, 58 30 C56 38, 44 40, 32 34 Z" fill="#f9e6e9" stroke="#e8b3bd" stroke-width="1.8"/>
+                <path d="M32 34 C48 40, 54 54, 44 56 C37 57, 33 46, 32 36 Z" fill="#f2cfd5" stroke="#e8b3bd" stroke-width="1.5"/>
+                <line x1="32" y1="22" x2="32" y2="44" stroke="#6e665a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M31 22 C28 16, 25 14, 23 14" stroke="#6e665a" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M33 22 C36 16, 39 14, 41 14" stroke="#6e665a" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Kupu-Kupu Pastel 2 (Kanan Tengah) -->
+        <div class="hidden sm:block absolute top-[45%] right-[6%] animate-butterfly-2">
+            <svg class="w-8 h-8 sm:w-10 sm:h-10 wing-flap drop-shadow-sm" viewBox="0 0 64 64" fill="none">
+                <path d="M32 30 C18 8, 2 14, 6 30 C8 38, 20 40, 32 34 Z" fill="#e6ede2" stroke="#96b18b" stroke-width="1.8"/>
+                <path d="M32 34 C16 40, 10 54, 20 56 C27 57, 31 46, 32 36 Z" fill="#d5dfce" stroke="#96b18b" stroke-width="1.5"/>
+                <path d="M32 30 C46 8, 62 14, 58 30 C56 38, 44 40, 32 34 Z" fill="#e6ede2" stroke="#96b18b" stroke-width="1.8"/>
+                <path d="M32 34 C48 40, 54 54, 44 56 C37 57, 33 46, 32 36 Z" fill="#d5dfce" stroke="#96b18b" stroke-width="1.5"/>
+                <line x1="32" y1="22" x2="32" y2="44" stroke="#6e665a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M31 22 C28 16, 25 14, 23 14" stroke="#6e665a" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M33 22 C36 16, 39 14, 41 14" stroke="#6e665a" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- MAIN WEBSITE CONTAINER (Framed like the reference screenshot) -->
+    <div class="max-w-[1160px] mx-auto bg-white rounded-[28px] sm:rounded-[36px] shadow-[0_20px_60px_-15px_rgba(61,55,46,0.14)] overflow-hidden border border-white/80">
+
+        <!-- =========================================
+             HEADER / NAVIGATION (Minimalist Reference Style)
+        ========================================== -->
+        <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-cream-200 px-5 sm:px-8 pt-4 pb-3">
+            <!-- Top Row: Search Pill, Brand Logo, Action Icons -->
+            <div class="flex items-center justify-between gap-4">
+                <!-- Minimal Search Bar (like reference top-left) -->
+                <div class="hidden md:flex items-center bg-cream-50 border border-cream-200 rounded-full px-3.5 py-1.5 w-56 text-xs text-ink-muted focus-within:border-sage-400 transition">
+                    <input type="text" placeholder="Search my little world..." class="bg-transparent outline-none w-full placeholder:text-ink-muted/70">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-sage-500 ml-2 shrink-0"></i>
+                </div>
+
+                <!-- Center Monogram / Floral Logo -->
+                <a href="#hero" class="flex flex-col items-center mx-auto md:mx-0 group">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-blush-300 text-sm">✿</span>
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-wide text-ink-dark group-hover:text-sage-500 transition">CHIKA FEDERIKA</span>
+                        <span class="text-sage-400 text-sm">✿</span>
+                    </div>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-ink-muted font-medium">MPLB • SMK Al-Hadi</span>
+                </a>
+
+                <!-- Right Icons (Like reference top-right) -->
+                <div class="hidden md:flex items-center gap-3 text-ink-muted">
+                    <a href="#about" class="p-2 rounded-full hover:bg-sage-50 hover:text-sage-500 transition" title="Profile">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#interests" class="p-2 rounded-full hover:bg-blush-50 hover:text-blush-300 transition" title="Favorites">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#footer" class="p-2 rounded-full hover:bg-cream-100 hover:text-ink-dark transition" title="Contact">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Clean Horizontal Navigation Links -->
+            <nav class="flex items-center justify-center flex-wrap gap-x-5 sm:gap-x-8 gap-y-2 mt-3.5 text-[11px] sm:text-xs font-medium tracking-wide text-ink-muted">
+                <a href="#hero" class="hover:text-sage-500 transition">Home</a>
+                <a href="#about" class="hover:text-sage-500 transition">About Me</a>
+                <a href="#interests" class="hover:text-sage-500 transition">Things I Love</a>
+                <a href="#hobbies" class="hover:text-sage-500 transition">Activities</a>
+                <a href="#skills" class="hover:text-sage-500 transition">Skills</a>
+                <a href="#quote" class="hover:text-sage-500 transition">Quote</a>
+            </nav>
+        </header>
+
+        <!-- =========================================
+             SECTION 1 – HERO (Garden BG + Cream Tabbed Box + Scrapbook Cutouts)
+        ========================================== -->
+        <section id="hero" class="relative w-full min-h-[520px] sm:min-h-[580px] flex items-center justify-center px-4 sm:px-10 py-14 sm:py-20 overflow-hidden">
+            <!-- Realistic Bright Sunny Garden Background Photo -->
+            <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1800&q=85" 
+                 alt="Sunny green garden with flowers" 
+                 class="absolute inset-0 w-full h-full object-cover object-center scale-105 brightness-105 saturate-110"
+                 onerror="this.src='https://placehold.co/1600x900/96b18b/ffffff?text=Bright+Botanical+Garden'">
+            <!-- Soft Sunlight Overlay so cream card pops gently -->
+            <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-sage-500/10 to-sage-500/20"></div>
+
+            <!-- Decorative Hand-drawn White Doodles (SVG like reference) -->
+            <svg class="hidden sm:block absolute top-10 left-[18%] w-10 h-10 text-white/90 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <svg class="hidden sm:block absolute top-8 right-[20%] w-11 h-11 text-white/90 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+            </svg>
+
+            <!-- Floating Scrapbook Sticker Photo LEFT (Flowers) -->
+            <div class="hidden lg:block absolute left-8 xl:left-14 top-1/2 -translate-y-1/2 -rotate-6 z-20 transition hover:rotate-0 duration-300">
+                <div class="bg-white p-2.5 pb-6 rounded-2xl sticker-shadow border-2 border-white w-48">
+                    <div class="w-16 h-5 washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-2 rounded-sm"></div>
+                    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80" 
+                         alt="Fresh flowers" class="w-full h-36 object-cover rounded-xl"
+                         onerror="this.src='https://placehold.co/400x300/f2cfd5/3d372e?text=Flowers'">
+                    <p class="font-hand text-center text-ink-dark text-lg mt-2 leading-none">sweet blooms ✿</p>
+                </div>
+            </div>
+
+            <!-- Floating Scrapbook Sticker Photo RIGHT (Journal & Coffee/Tea) -->
+            <div class="hidden lg:block absolute right-8 xl:right-14 top-1/2 -translate-y-1/2 rotate-6 z-20 transition hover:rotate-0 duration-300">
+                <div class="bg-white p-2.5 pb-6 rounded-2xl sticker-shadow border-2 border-white w-48">
+                    <div class="w-16 h-5 washi-tape-sage absolute -top-2.5 left-1/2 -translate-x-1/2 rotate-3 rounded-sm"></div>
+                    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=500&q=80" 
+                         alt="Open journal and pen" class="w-full h-36 object-cover rounded-xl"
+                         onerror="this.src='https://placehold.co/400x300/efe9dc/3d372e?text=Journal'">
+                    <p class="font-hand text-center text-ink-dark text-lg mt-2 leading-none">my notes & tea ✎</p>
+                </div>
+            </div>
+
+            <!-- CENTER CREAM FOLDER BOX (Directly inspired by reference!) -->
+            <div class="relative z-10 w-full max-w-[540px] mx-auto mt-6">
+                <!-- Cute Bow Ribbon Sticker on top-left -->
+                <span class="hidden sm:inline-block absolute -top-4 -left-4 text-3xl -rotate-12 z-20 drop-shadow-sm animate-flower-sway select-none" aria-hidden="true">🎀</span>
+
+                <!-- Folder Tabs on Top -->
+                <div class="flex items-end justify-center gap-1 sm:gap-2 px-4 -mb-px">
+                    <span class="bg-cream-100 text-ink-dark font-display font-bold text-[10px] sm:text-xs tracking-wider uppercase px-4 sm:px-6 py-2.5 rounded-t-2xl shadow-sm">
+                        Portfolio
+                    </span>
+                    <span class="bg-cream-200/95 text-ink-muted font-display font-bold text-[10px] sm:text-xs tracking-wider uppercase px-4 sm:px-6 py-2 rounded-t-2xl">
+                        Class XII
+                    </span>
+                    <span class="bg-sage-200/95 text-sage-500 font-display font-bold text-[10px] sm:text-xs tracking-wider uppercase px-4 sm:px-6 py-2 rounded-t-2xl">
+                        MPLB
+                    </span>
+                </div>
+
+                <!-- Main Cream Card Content -->
+                <div class="paper-card rounded-[28px] px-7 sm:px-12 py-11 sm:py-14 text-center shadow-[0_20px_50px_-10px_rgba(0,0,0,0.22)] border-4 border-dashed border-blush-200/80 relative">
+                    <!-- Decorative Swaying Flower Sticker Top-Right -->
+                    <span class="hidden sm:inline-block absolute -top-5 -right-4 text-3xl animate-flower-sway drop-shadow-sm select-none" aria-hidden="true">🌼</span>
+                    <!-- Small decorative sparkle bottom-right -->
+                    <span class="hidden sm:inline-block absolute bottom-4 right-5 text-xl select-none" aria-hidden="true">✨</span>
+                    <!-- Small decorative botanical sticker inside corner -->
+                    <span class="inline-flex items-center gap-1.5 bg-blush-100 text-ink-dark text-xs font-medium px-3.5 py-1 rounded-full mb-5 border border-blush-200">
+                        <span class="text-sage-500">🌿</span> Welcome to My Little World
+                    </span>
+
+                    <h1 class="font-display font-bold text-3xl sm:text-[40px] leading-[1.15] text-ink-dark tracking-tight">
+                        HELLO, I'M<br>
+                        <span class="text-sage-500">CHIKA</span> FEDERIKA
+                    </h1>
+
+                    <p class="mt-4 text-sm sm:text-base text-ink-muted font-medium max-w-md mx-auto leading-relaxed">
+                        Growing, Creating &amp; Exploring Beautiful Things.
+                    </p>
+
+                    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                        <a href="#about" class="inline-flex items-center gap-2 bg-sage-400 hover:bg-sage-500 text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md shadow-sage-500/20 transition transform hover:-translate-y-0.5">
+                            Get to Know Me
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#interests" class="inline-flex items-center gap-2 bg-white hover:bg-blush-50 text-ink-dark text-xs sm:text-sm font-semibold px-5 py-3 rounded-full border border-cream-300 transition">
+                            Things I Love
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Small Aesthetic Stamp Sticker at bottom-left edge of Hero Box -->
+                <div class="hidden sm:block absolute -bottom-5 -left-6 bg-white p-1.5 rounded-lg sticker-shadow -rotate-6 border border-cream-200">
+                    <div class="border border-dashed border-sage-300 px-2.5 py-1.5 rounded text-center bg-cream-50">
+                        <span class="block text-[9px] uppercase tracking-widest text-sage-500 font-bold">SMK Al-Hadi</span>
+                        <span class="font-hand text-base text-ink-dark leading-none">Est. 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 3 (PREVIEW STRIP) / QUICK CATEGORY ROW
+             (Matching the 4 clean horizontal icons right under Hero in reference)
+        ========================================== -->
+        <section id="interests" class="bg-white py-12 sm:py-16 px-5 sm:px-10 border-b border-cream-100">
+            <div class="text-center mb-10">
+                <p class="font-hand text-2xl text-sage-500">my cozy corner</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink-dark tracking-tight mt-0.5">THINGS I LOVE</h2>
+                <div class="w-16 h-1 bg-blush-200 rounded-full mx-auto mt-3"></div>
+            </div>
+
+            <!-- 4-Column Horizontal Photo Catalog (Reference Layout) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
+                <!-- Item 1: Garden & Flowers -->
+                <div class="group cursor-pointer cute-card">
+                    <div class="relative bg-cream-50 rounded-3xl p-2.5 border-2 border-dashed border-sage-200 transition duration-300">
+                        <div class="w-12 h-4 washi-tape-sage absolute -top-2 left-1/2 -translate-x-1/2 -rotate-2 z-10 rounded-sm"></div>
+                        <div class="overflow-hidden rounded-2xl aspect-square">
+                            <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Garden and Flowers" 
+                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                                 onerror="this.src='https://placehold.co/500x500/e6ede2/3d372e?text=Garden+%26+Flowers'">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 px-1">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-ink-dark">Garden &amp; Flowers</h3>
+                        <span class="text-sage-400 group-hover:translate-x-1 transition">🌸</span>
+                    </div>
+                    <p class="text-xs text-ink-muted px-1 mt-0.5">Fresh blooms &amp; green views</p>
+                </div>
+
+                <!-- Item 2: Tea & Milk -->
+                <div class="group cursor-pointer cute-card">
+                    <div class="relative bg-cream-50 rounded-3xl p-2.5 border-2 border-dashed border-blush-200 transition duration-300">
+                        <div class="w-12 h-4 washi-tape absolute -top-2 left-1/2 -translate-x-1/2 rotate-2 z-10 rounded-sm"></div>
+                        <div class="overflow-hidden rounded-2xl aspect-square">
+                            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Tea and Milk" 
+                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                                 onerror="this.src='https://placehold.co/500x500/f7f4ec/3d372e?text=Tea+%26+Milk'">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 px-1">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-ink-dark">Tea &amp; Milk</h3>
+                        <span class="text-sage-400 group-hover:translate-x-1 transition">🍵</span>
+                    </div>
+                    <p class="text-xs text-ink-muted px-1 mt-0.5">Warm cups &amp; sweet comfort</p>
+                </div>
+
+                <!-- Item 3: Korean Drama & K-Pop -->
+                <div class="group cursor-pointer cute-card">
+                    <div class="relative bg-cream-50 rounded-3xl p-2.5 border-2 border-dashed border-blush-200 transition duration-300">
+                        <div class="w-12 h-4 washi-tape absolute -top-2 left-1/2 -translate-x-1/2 -rotate-3 z-10 rounded-sm"></div>
+                        <div class="overflow-hidden rounded-2xl aspect-square">
+                            <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Korean Drama and K-Pop aesthetic" 
+                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                                 onerror="this.src='https://placehold.co/500x500/f9e6e9/3d372e?text=K-Drama+%26+K-Pop'">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 px-1">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-ink-dark">K-Drama &amp; K-Pop</h3>
+                        <span class="text-sage-400 group-hover:translate-x-1 transition">🎀</span>
+                    </div>
+                    <p class="text-xs text-ink-muted px-1 mt-0.5">Heartwarming stories &amp; vibes</p>
+                </div>
+
+                <!-- Item 4: Music -->
+                <div class="group cursor-pointer cute-card">
+                    <div class="relative bg-cream-50 rounded-3xl p-2.5 border-2 border-dashed border-sage-200 transition duration-300">
+                        <div class="w-12 h-4 washi-tape-sage absolute -top-2 left-1/2 -translate-x-1/2 rotate-2 z-10 rounded-sm"></div>
+                        <div class="overflow-hidden rounded-2xl aspect-square">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Listening to Music" 
+                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                                 onerror="this.src='https://placehold.co/500x500/efe9dc/3d372e?text=Music'">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 px-1">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-ink-dark">Music</h3>
+                        <span class="text-sage-400 group-hover:translate-x-1 transition">🎶</span>
+                    </div>
+                    <p class="text-xs text-ink-muted px-1 mt-0.5">Soft melodies for bright days</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 2 – ABOUT ME (Pastel Editorial Card like the Reference "2 tamaños" section)
+        ========================================== -->
+        <section id="about" class="py-12 sm:py-16 px-4 sm:px-10 bg-cream-50">
+            <div class="max-w-[1000px] mx-auto bg-gradient-to-br from-sage-100/90 via-cream-100 to-blush-50 rounded-[32px] p-6 sm:p-10 lg:p-12 border border-white shadow-sm relative overflow-hidden">
+                <!-- Soft Decorative Floral Corner Badge -->
+                <div class="hidden sm:flex items-center gap-1 bg-white/80 backdrop-blur px-3 py-1 rounded-full text-xs text-sage-500 font-semibold border border-sage-200 absolute top-6 right-6">
+                    <span>🌷</span> Profile Card
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Left: Text Profile -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div>
+                            <p class="font-hand text-2xl sm:text-3xl text-sage-500 leading-none mb-1">nice to meet you!</p>
+                            <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink-dark tracking-tight">GET TO KNOW ME</h2>
+                        </div>
+
+                        <p class="text-sm sm:text-base text-ink-dark/90 leading-relaxed bg-white/75 rounded-2xl p-5 sm:p-6 border border-white shadow-sm">
+                            "Halo! Saya <strong>Chika Federika</strong>, siswi kelas XII <strong>SMK Al-Hadi</strong> jurusan <strong>Manajemen Perkantoran dan Layanan Bisnis (MPLB)</strong>. Saya merupakan pribadi yang kreatif, senang belajar hal baru, dan tertarik pada dunia seni, keindahan alam, serta kreativitas."
+                        </p>
+
+                        <!-- Quick Identity Pills (Scrapbook Tags) -->
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <span class="bg-blush-100 text-ink-dark text-xs font-semibold px-4 py-1.5 rounded-full border border-blush-200">
+                                🎓 SMK Al-Hadi
+                            </span>
+                            <span class="bg-sage-200/70 text-ink-dark text-xs font-semibold px-4 py-1.5 rounded-full border border-sage-300/60">
+                                ✨ Kelas XII
+                            </span>
+                            <span class="bg-cream-200 text-ink-dark text-xs font-semibold px-4 py-1.5 rounded-full border border-cream-300">
+                                💼 MPLB
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Realistic Garden/Flower Collage Photo -->
+                    <div class="md:col-span-5 relative flex justify-center">
+                        <div class="relative w-full max-w-[300px]">
+                            <!-- Washi tape top -->
+                            <div class="w-20 h-6 washi-tape absolute -top-3 left-1/2 -translate-x-1/2 -rotate-3 z-20 rounded-sm"></div>
+                            <!-- Main Photo Frame -->
+                            <div class="bg-white p-3 pb-8 rounded-2xl sticker-shadow rotate-2 hover:rotate-0 transition duration-300">
+                                <img src="https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=700&q=85" 
+                                     alt="Sunlight garden flowers" 
+                                     class="w-full h-64 sm:h-72 object-cover rounded-xl"
+                                     onerror="this.src='https://placehold.co/500x600/e6ede2/3d372e?text=Botanical+Flowers'">
+                                <p class="font-hand text-center text-xl text-ink-dark mt-3 leading-none">blooming every day 🌸</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 4 – MY HOBBIES / ACTIVITIES (Gallery Grid like Reference Photo Strip)
+        ========================================== -->
+        <section id="hobbies" class="py-14 sm:py-18 px-5 sm:px-10 bg-white">
+            <div class="text-center mb-10">
+                <p class="font-hand text-2xl text-blush-300">creative moments</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink-dark tracking-tight mt-0.5">MY FAVORITE ACTIVITIES</h2>
+                <p class="text-xs sm:text-sm text-ink-muted mt-2 max-w-md mx-auto">Aktivitas sederhana yang selalu membuat hari-hari saya terasa lebih tenang dan penuh inspirasi.</p>
+            </div>
+
+            <!-- 3-Column Realistic Photo Gallery -->
+            <div class="grid sm:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Hobby 1: Drawing -->
+                <article class="group cute-card">
+                    <div class="relative overflow-hidden rounded-3xl aspect-[4/5] shadow-sm border-2 border-dashed border-blush-200 bg-cream-50 p-2">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=85" 
+                             alt="Drawing and sketching" 
+                             class="w-full h-full object-cover rounded-2xl transition duration-500 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/600x750/f9e6e9/3d372e?text=Drawing'">
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-ink-dark shadow-sm border border-blush-100">
+                            🎨 Drawing
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-ink-dark mt-3.5 px-1">Drawing &amp; Sketching</h3>
+                    <p class="text-xs text-ink-muted px-1 mt-1 leading-relaxed">Menuangkan imajinasi dan warna-warna pastel lembut ke atas kertas.</p>
+                </article>
+
+                <!-- Hobby 2: Reading -->
+                <article class="group cute-card">
+                    <div class="relative overflow-hidden rounded-3xl aspect-[4/5] shadow-sm border-2 border-dashed border-sage-200 bg-cream-50 p-2">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=85" 
+                             alt="Reading books" 
+                             class="w-full h-full object-cover rounded-2xl transition duration-500 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/600x750/e6ede2/3d372e?text=Reading'">
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-ink-dark shadow-sm border border-sage-100">
+                            📖 Reading
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-ink-dark mt-3.5 px-1">Reading Books</h3>
+                    <p class="text-xs text-ink-muted px-1 mt-1 leading-relaxed">Menemukan wawasan baru dan cerita hangat dari setiap halaman buku.</p>
+                </article>
+
+                <!-- Hobby 3: Writing -->
+                <article class="group cute-card">
+                    <div class="relative overflow-hidden rounded-3xl aspect-[4/5] shadow-sm border-2 border-dashed border-cream-300 bg-cream-50 p-2">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=85" 
+                             alt="Writing and journaling" 
+                             class="w-full h-full object-cover rounded-2xl transition duration-500 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/600x750/efe9dc/3d372e?text=Writing'">
+                        <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-ink-dark shadow-sm border border-cream-200">
+                            ✍️ Writing
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-ink-dark mt-3.5 px-1">Writing &amp; Journaling</h3>
+                    <p class="text-xs text-ink-muted px-1 mt-1 leading-relaxed">Mencatat hal-hal kecil yang patut disyukuri dan merangkai ide kreatif.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 5 – MY SKILLS (Minimalist Pastel Cards)
+        ========================================== -->
+        <section id="skills" class="py-14 sm:py-16 px-5 sm:px-10 bg-cream-50 border-t border-cream-100">
+            <div class="text-center mb-10">
+                <p class="font-hand text-2xl text-sage-500">what i can do</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink-dark tracking-tight mt-0.5">MY PERSONAL SKILLS</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-[960px] mx-auto">
+                <!-- Skill 1: Computer Operation -->
+                <div class="cute-card bg-sage-100/80 rounded-[28px] p-7 border-2 border-dashed border-sage-300/70 text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-sage-500 mb-5">
+                        <i data-lucide="laptop" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink-dark">Computer Operation</h3>
+                    <p class="text-xs sm:text-sm text-ink-muted mt-2.5 leading-relaxed">
+                        Terampil mengoperasikan komputer dan aplikasi perkantoran untuk mendukung administrasi serta layanan bisnis.
+                    </p>
+                </div>
+
+                <!-- Skill 2: Good Communication -->
+                <div class="cute-card bg-blush-50 rounded-[28px] p-7 border-2 border-dashed border-blush-200 text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blush-300 mb-5">
+                        <i data-lucide="message-circle-heart" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink-dark">Good Communication</h3>
+                    <p class="text-xs sm:text-sm text-ink-muted mt-2.5 leading-relaxed">
+                        Mampu berkomunikasi dengan ramah, jelas, dan sopan baik secara lisan maupun tertulis dalam kerja tim.
+                    </p>
+                </div>
+
+                <!-- Skill 3: Creative Thinking -->
+                <div class="cute-card bg-cream-200/60 rounded-[28px] p-7 border-2 border-dashed border-cream-300 text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-amber-600/80 mb-5">
+                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-ink-dark">Creative Thinking</h3>
+                    <p class="text-xs sm:text-sm text-ink-muted mt-2.5 leading-relaxed">
+                        Senang mengeksplorasi ide-ide segar, estetika visual, dan solusi kreatif dalam menyelesaikan tugas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 6 – PERSONAL QUOTE
+        ========================================== -->
+        <section id="quote" class="py-16 sm:py-20 px-5 sm:px-10 bg-white relative overflow-hidden">
+            <div class="max-w-[780px] mx-auto text-center relative z-10 paper-card rounded-[32px] px-7 sm:px-14 py-12 sm:py-16 border border-cream-200 shadow-sm">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blush-100 text-blush-300 mb-5 animate-flower-sway">
+                    <span class="text-2xl">🌸</span>
+                </div>
+                <h2 class="font-hand text-4xl sm:text-5xl font-bold text-sage-500 leading-tight">
+                    "Bloom at Your Own Pace."
+                </h2>
+                <p class="mt-5 text-sm sm:text-base text-ink-dark/85 leading-relaxed max-w-xl mx-auto">
+                    "Setiap orang memiliki waktunya sendiri untuk tumbuh dan berkembang. Teruslah belajar, berkarya, dan menjadi versi terbaik dari diri sendiri."
+                </p>
+                <div class="mt-6 flex items-center justify-center gap-2 text-xs text-ink-muted font-medium tracking-widest uppercase">
+                    <span class="w-6 h-px bg-sage-300"></span>
+                    Chika Federika
+                    <span class="w-6 h-px bg-sage-300"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 7 – FOOTER (With Social Media & WhatsApp)
+        ========================================== -->
+        <footer id="footer" class="bg-sage-100 border-t-2 border-dashed border-sage-300/70 px-5 sm:px-10 py-14 text-center relative overflow-hidden">
+            <!-- Dekorasi sudut lucu -->
+            <span class="hidden sm:inline-block absolute top-5 left-6 text-2xl -rotate-12 opacity-80 select-none" aria-hidden="true">🌷</span>
+            <span class="hidden sm:inline-block absolute top-6 right-7 text-2xl rotate-12 opacity-80 select-none" aria-hidden="true">🌼</span>
+            <span class="hidden sm:inline-block absolute bottom-6 left-8 text-xl rotate-6 opacity-75 select-none" aria-hidden="true">✨</span>
+            <span class="hidden sm:inline-block absolute bottom-6 right-8 text-xl -rotate-6 opacity-75 select-none" aria-hidden="true">🦋</span>
+
+            <!-- Kartu scrapbook kecil di dalam Footer -->
+            <div class="max-w-lg mx-auto bg-white/80 backdrop-blur-sm rounded-[28px] px-6 sm:px-10 py-9 border-2 border-dashed border-blush-200 shadow-sm relative">
+                <!-- Selotip Washi Tape atas -->
+                <div class="w-20 h-5 washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-1 rounded-sm"></div>
+                <span class="absolute -top-4 right-5 text-2xl rotate-12 select-none" aria-hidden="true">🎀</span>
+
+                <div class="flex items-center justify-center gap-2 mb-2.5">
+                    <span class="text-blush-300">✿</span>
+                    <h3 class="font-display font-bold text-lg sm:text-xl tracking-wider text-ink-dark">CHIKA FEDERIKA</h3>
+                    <span class="text-sage-500">✿</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-sage-500 tracking-wide">
+                    SMK AL-HADI &nbsp;|&nbsp; CLASS XII
+                </p>
+                <p class="text-xs text-ink-muted tracking-wide mt-1 uppercase">
+                    Manajemen Perkantoran dan Layanan Bisnis
+                </p>
+
+                <!-- Social Media (Hanya Instagram) & Direct WhatsApp Contact -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+                    <!-- Tombol WhatsApp Langsung -->
+                    <a href="https://wa.me/6283820606856?text=Halo%20Chika!%20Saya%20tertarik%20dengan%20portofolio%20kamu." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-sage-500 hover:bg-sage-400 text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm transition transform hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Chat WhatsApp
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/ncioffside_" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-blush-50 hover:bg-blush-100 text-ink-dark text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full border-2 border-dashed border-blush-200 transition transform hover:-translate-y-0.5"
+                       title="Instagram">
+                        <i data-lucide="instagram" class="w-4 h-4 text-blush-300"></i>
+                        Instagram
+                    </a>
+                </div>
+
+                <!-- Pemisah bunga kecil -->
+                <div class="flex items-center justify-center gap-2 my-6 text-blush-300 text-xs">
+                    <span class="w-8 h-px bg-sage-200"></span>
+                    <span>🌸</span>
+                    <span class="w-8 h-px bg-sage-200"></span>
+                </div>
+
+                <p class="font-hand text-2xl sm:text-3xl text-ink-dark leading-snug">
+                    "Thank You for Visiting My Little World."
+                </p>
+            </div>
+
+            <p class="text-[11px] text-ink-muted mt-6">
+                © 2026 Chika Federika • Designed with Fresh Botanical Aesthetic
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Floating WhatsApp Button (Melayang di pojok kanan bawah) -->
+    <a href="https://wa.me/6283820606856?text=Halo%20Chika!%20Saya%20melihat%20portofolio%20kamu." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-sage-500 hover:bg-sage-400 text-white px-4 py-3 rounded-full shadow-lg shadow-sage-500/30 transition transform hover:scale-105"
+       title="Hubungi Chika di WhatsApp">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline text-xs font-semibold tracking-wide">Hubungi Saya</span>
+    </a>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+
+        // Efek interaktif: klik / sentuh di mana saja untuk memunculkan kupu-kupu & bunga yang bergerak
+        const botanicalItems = ['🦋', '🌸', '🌼', '✿', '🌷', '🍃'];
+        document.addEventListener('click', (e) => {
+            // Hindari bertumpuk terlalu banyak saat klik tombol/link
+            const count = e.target.closest('a, button') ? 3 : 5;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'click-botanical';
+                el.textContent = botanicalItems[Math.floor(Math.random() * botanicalItems.length)];
+
+                // Posisi awal tepat di titik klik
+                el.style.left = `${e.clientX}px`;
+                el.style.top = `${e.clientY}px`;
+                el.style.fontSize = `${16 + Math.random() * 14}px`;
+
+                // Arah terbang acak ke atas dan menyamping
+                const dx = (Math.random() - 0.5) * 140;
+                const dy = -60 - Math.random() * 110;
+                const rot = (Math.random() - 0.5) * 90;
+
+                el.style.setProperty('--dx', `${dx}px`);
+                el.style.setProperty('--dy', `${dy}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(el);
+
+                // Hapus elemen setelah animasi selesai agar website tetap ringan
+                el.addEventListener('animationend', () => el.remove());
+            }
+        });
+    </script>
+</body>
+</html>
